@@ -1,0 +1,79 @@
+<!-- public/local_form.html -->
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Local Signup Demo</title>
+    <style>
+      body {
+        font-family: Arial;
+        padding: 20px;
+        max-width: 600px;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+      input {
+        padding: 6px;
+        width: 100%;
+        max-width: 400px;
+      }
+      #success {
+        color: green;
+        margin-top: 12px;
+        display: none;
+      }
+      #status {
+        color: #666;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Local Signup Demo</h2>
+    <label
+      >Email
+      <input id="email" type="email" placeholder="you@example.com" />
+    </label>
+
+    <label
+      >Password
+      <input id="password" type="password" placeholder="P@ssw0rd" />
+    </label>
+
+    <label
+      >Phone
+      <input id="phone" type="text" placeholder="+1000000000" />
+    </label>
+
+    <button id="send-otp">Send OTP</button>
+    <div id="status"></div>
+
+    <label
+      >OTP
+      <input id="otp" type="text" placeholder="123456" />
+    </label>
+    <button id="verify">Verify</button>
+
+    <div id="success">🎉 Registration success!</div>
+
+    <script>
+      const status = document.getElementById("status");
+      document.getElementById("send-otp").addEventListener("click", () => {
+        status.textContent = "Đã gửi yêu cầu OTP (mock). Vui lòng đợi SMS...";
+      });
+
+      document.getElementById("verify").addEventListener("click", () => {
+        const otp = document.getElementById("otp").value.trim();
+        if (otp.length >= 5 && otp.length <= 6) {
+          document.getElementById("success").style.display = "block";
+          status.textContent = "";
+        } else {
+          status.textContent =
+            "OTP không hợp lệ (dành cho demo: nhập 5-6 chữ số).";
+        }
+      });
+    </script>
+  </body>
+</html>
